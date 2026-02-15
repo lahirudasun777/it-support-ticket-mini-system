@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IT Support Ticket Mini System</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div>
+        <h1>🚀 IT Support Ticket Mini System</h1>
+        <p class="muted">Add tickets, set priority, track status, resolve fast.</p>
+      </div>
+      <div class="stats" id="stats"></div>
+    </header>
+
+    <section class="card">
+      <h2>Add Ticket</h2>
+      <form id="ticketForm" autocomplete="off">
+        <div class="grid">
+          <div class="field">
+            <label for="title">Title</label>
+            <input id="title" type="text" placeholder="e.g., Printer not working" required maxlength="60" />
+          </div>
+
+          <div class="field">
+            <label for="priority">Priority</label>
+            <select id="priority" required>
+              <option value="Low">Low</option>
+              <option value="Medium" selected>Medium</option>
+              <option value="High">High</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="description">Description</label>
+          <textarea id="description" placeholder="Explain the issue..." required maxlength="500"></textarea>
+        </div>
+
+        <div class="actions">
+          <button class="btn primary" type="submit">+ Add Ticket</button>
+          <button class="btn" type="button" id="clearAllBtn">Clear All</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="listHeader">
+        <h2>Tickets</h2>
+        <div class="filters">
+          <select id="filterStatus">
+            <option value="All" selected>All</option>
+            <option value="Open">Open</option>
+            <option value="Resolved">Resolved</option>
+          </select>
+
+          <select id="sortBy">
+            <option value="Newest" selected>Newest</option>
+            <option value="Oldest">Oldest</option>
+            <option value="PriorityHigh">Priority: High → Low</option>
+            <option value="PriorityLow">Priority: Low → High</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="ticketList" class="ticketList"></div>
+
+      <p class="muted small">
+        Tip: This uses <b>localStorage</b> so your tickets stay even after refresh.
+      </p>
+    </section>
+
+    <footer class="footer muted small">
+      Built by Lahiru • IT Support → Software Engineer 🌍
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

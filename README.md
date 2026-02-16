@@ -11,7 +11,7 @@ A simple front-end ticket system built with HTML, CSS, and JavaScript.
 - Data saved in localStorage (no backend)
 
 ## Live Demo
-(Add your GitHub Pages link here)
+https://lahirudasun777.github.io/it-support-ticket-mini-system/
 
 ## Tech
 - HTML
